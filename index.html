@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDFinity</title>
+<meta name="claude:search" content="An all-in-one PDF website that runs in the browser. PDFinity's home page has a large upload box beside pages travelling around an infinity loop, with every tool as a coloured card below. A person uploads a file, the site detects what it is, shows the operations that fit it, and gives the result to download. It merges, splits, compresses, converts, signs, edits and protects PDFs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a5cff'/%3E%3Cpath d='M12 12c-2-3-3.500-4-5.500-4a4 4 0 0 0 0 8c2 0 3.500-1 5.500-4s3.500-4 5.500-4a4 4 0 0 1 0 8c-2 0-3.500-1-5.500-4z' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-3-3.500-4-5.500-4a4 4 0 0 0 0 8c2 0 3.500-1 5.500-4s3.500-4 5.500-4a4 4 0 0 1 0 8c-2 0-3.500-1-5.500-4z"/></svg>PDFinity</a>
+  <nav>
+    <a href="#merge">Merge</a><a href="#split">Split</a><a href="#compress">Compress</a><a href="#reduce">Reduce to KB</a><a href="#images">JPG to PDF</a><a href="#word">PDF to Word</a>
+    <a href="#home" class="alltools">All tools</a>
+  </nav>
+</header>
+
+<!-- 1. Home: upload box and every tool -->
+<section id="home" class="view">
+  <div class="hero" id="hero"><div class="wrap">
+    <div class="pitch">
+    <h1>Every PDF tool in one place</h1>
+    <p>Upload a file and see what you can do with it, or pick a tool below.</p>
+    <div class="dropzone">
+      <label class="btn big">Upload files<input type="file" multiple class="up" id="up-home" accept=".pdf,image/*,.docx,.txt,.md,.csv"></label>
+      <span class="droptext">or drop them here</span>
+      <strong>Your PDF does not leave your device.</strong>
+      <small>PDF, JPG, PNG, Word (.docx) or text.</small>
+    </div>
+    </div>
+    <div id="loop"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="filter">
+      <input id="find" type="search" placeholder="Search tools, such as rotate" aria-label="Search tools">
+      <div id="chips"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </div>
+</section>
+
+<!-- 2. After upload: what it is and what can be done -->
+<section id="detected" class="view wrap" hidden>
+  <div id="found"></div>
+  <div id="options"></div>
+</section>
+
+<!-- 3. One tool: upload, choose settings, run -->
+<section id="tool" class="view" hidden>
+  <div class="toolhead wrap"><span id="ticon"></span><div><h1 id="tname"></h1><p id="tabout"></p></div></div>
+  <div id="empty" class="wrap"><div class="dropzone tall">
+    <label class="btn big"><b id="uptext"></b><input type="file" class="up" id="up-tool"></label><span>or drop it here</span></div></div>
+  <div id="work" class="wrap work">
+    <div>
+      <div id="hint"></div>
+      <div id="stage"></div>
+    </div>
+    <form id="panel"></form>
+  </div>
+</section>
+
+<!-- 4. Result: download -->
+<section id="result" class="view wrap" hidden></section>
+
+<div id="msg" role="status" aria-live="polite"></div>
+
+<footer><div class="wrap"><strong>PDFinity</strong><p>Your files are processed by your own browser. They are not uploaded to a server.</p><p class="credit">© 2026 Ved Patel</p></div></footer>
+
+<dialog id="ask">
+  <form method="dialog">
+    <label for="pw" id="askText"></label>
+    <input id="pw" type="password" autocomplete="off">
+    <div class="acts"><button class="btn line" value="no" type="button" id="askNo">Cancel</button><button class="btn" value="ok">Open</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js"></script>
+<script src="engine.js"></script>
+<script src="tools.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
